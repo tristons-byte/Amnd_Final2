@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Midsummer Night's Dream - Final Project</title>
+<style>
+/* ==================== GLOBAL STYLES ==================== */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Georgia', serif;
+background: linear-gradient(135deg, #1a0033 0%, #2d1b4e 50%, #1a0033 100%);
+color: #e6d5f5;
+line-height: 1.8;
+min-height: 100vh;
+position: relative;
+overflow-x: hidden;
+}
+
+/* Animated starry background */
+body::before {
+content: '';
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-image:
+radial-gradient(2px 2px at 20px 30px, white, transparent),
+radial-gradient(2px 2px at 60px 70px, white, transparent),
+radial-gradient(1px 1px at 50px 50px, white, transparent),
+radial-gradient(1px 1px at 130px 80px, white, transparent),
+radial-gradient(2px 2px at 90px 10px, white, transparent);
+background-repeat: repeat;
+background-size: 200px 200px;
+animation: twinkle 3s ease-in-out infinite;
+opacity: 0.5;
+pointer-events: none;
+z-index: 0;
+}
+
+@keyframes twinkle {
+0%, 100% { opacity: 0.5; }
+50% { opacity: 0.8; }
+}
+
+/* ==================== CONTAINER ==================== */
+.container {
+max-width: 1000px;
+margin: 0 auto;
+padding: 20px;
+position: relative;
+z-index: 1;
+}
+
+/* ==================== HEADER ==================== */
+header {
+text-align: center;
+padding: 60px 20px;
+background: rgba(75, 0, 130, 0.3);
+border-radius: 15px;
+margin-bottom: 40px;
+border: 2px solid rgba(186, 85, 211, 0.3);
+box-shadow: 0 8px 32px rgba(138, 43, 226, 0.2);
+}
+
+h1 {
+font-size: 2.8em;
+color: #e6b3ff;
+margin-bottom: 10px;
+text-shadow: 0 0 20px rgba(186, 85, 211, 0.8);
+}
+
+.subtitle {
+font-size: 1.2em;
+color: #d4a5ff;
+font-style: italic;
+}
+
+/* ==================== SECTIONS ==================== */
+section {
+background: rgba(45, 27, 78, 0.6);
+padding: 40px;
+margin-bottom: 30px;
+border-radius: 12px;
+border: 1px solid rgba(186, 85, 211, 0.2);
+backdrop-filter: blur(10px);
+}
+
+h2 {
+color: #d4a5ff;
+font-size: 2em;
+margin-bottom: 25px;
+border-bottom: 2px solid rgba(186, 85, 211, 0.5);
+padding-bottom: 10px;
+}
+
+h3 {
+color: #c89fff;
+font-size: 1.4em;
+margin-top: 25px;
+margin-bottom: 15px;
+}
+
+/* ==================== CHARACTER CARDS ==================== */
+.characters-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 20px;
+margin-top: 30px;
+}
+
+.character-card {
+background: rgba(75, 0, 130, 0.4);
+padding: 25px;
+border-radius: 10px;
+border: 2px solid rgba(186, 85, 211, 0.3);
+cursor: pointer;
+transition: all 0.3s ease;
+text-align: center;
+}
+
+.character-card:hover {
+transform: translateY(-5px);
+border-color: #ba55d3;
+box-shadow: 0 10px 30px rgba(186, 85, 211, 0.4);
+background: rgba(75, 0, 130, 0.6);
+}
+
+.character-card h3 {
+margin-top: 0;
+color: #e6b3ff;
+}
+
+.character-card p {
+font-size: 0.95em;
+color: #d4a5ff;
+}
+
+/* ADD IMAGE HERE marker for character cards */
+.character-image {
+width: 100%;
+height: 150px;
+background: rgba(186, 85, 211, 0.1);
+border-radius: 8px;
+margin-bottom: 15px;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #ba55d3;
+font-size: 0.9em;
+border: 1px dashed rgba(186, 85, 211, 0.3);
+}
+/* To add an image: Replace the background and content with:
+<img src="your-image.jpg" alt="Character name" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">
+*/
+
+/* ==================== TIMELINE ==================== */
+.timeline {
+margin-top: 30px;
+}
+
+.timeline-item {
+padding: 20px;
+background: rgba(75, 0, 130, 0.3);
+border-left: 4px solid #ba55d3;
+margin-bottom: 20px;
+border-radius: 8px;
+position: relative;
+padding-left: 40px;
+}
+
+.timeline-item::before {
+content: '✦';
+position: absolute;
+left: -12px;
+top: 20px;
+color: #ba55d3;
+font-size: 1.5em;
+background: #1a0033;
+padding: 5px;
+border-radius: 50%;
+}
+
+.timeline-item h3 {
+margin-top: 0;
+color: #e6b3ff;
+}
+
+/* ==================== ANALYSIS SECTION ==================== */
+blockquote {
+background: rgba(75, 0, 130, 0.3);
+border-left: 5px solid #ba55d3;
+padding: 20px 30px;
+margin: 25px 0;
+font-style: italic;
+color: #e6d5f5;
+border-radius: 5px;
+}
+
+.evidence {
+margin: 30px 0;
+}
+
+/* ADD IMAGE HERE marker for analysis section */
+.analysis-image {
+width: 100%;
+max-width: 600px;
+height: 300px;
+background: rgba(186, 85, 211, 0.1);
+border-radius: 8px;
+margin: 20px auto;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #ba55d3;
+border: 1px dashed rgba(186, 85, 211, 0.3);
+}
+/* To add an image: Replace with:
+<img src="your-image.jpg" alt="Description" style="width:100%; max-width:600px; border-radius:8px; display:block; margin:20px auto;">
+*/
+
+/* ==================== CHARACTER DETAIL PAGE ==================== */
+.character-detail {
+display: none;
+animation: fadeIn 0.5s ease;
+}
+
+.character-detail.active {
+display: block;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.back-button {
+display: inline-block;
+padding: 12px 30px;
+background: rgba(186, 85, 211, 0.3);
+color: #e6b3ff;
+border: 2px solid #ba55d3;
+border-radius: 25px;
+cursor: pointer;
+margin-bottom: 30px;
+transition: all 0.3s ease;
+text-decoration: none;
+font-size: 1em;
+}
+
+.back-button:hover {
+background: rgba(186, 85, 211, 0.5);
+transform: translateX(-5px);
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 768px) {
+h1 {
+font-size: 2em;
+}
+
+h2 {
+font-size: 1.5em;
+}
+
+section {
+padding: 25px;
+}
+
+.characters-grid {
+grid-template-columns: 1fr;
+}
+
+header {
+padding: 40px 20px;
+}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<!-- ==================== MAIN CONTENT (Homepage) ==================== -->
+<div id="homepage">
+<!-- Header Section -->
+<header>
+<h1>Final Project: A Midsummer Night's Dream</h1>
+<p class="subtitle">By Triston Barela</p>
+</header>
+
+<!-- Major Characters Section -->
+<section id="characters">
+<h2>Major Characters</h2>
+<p>Click on any character to learn more about their role in the play.</p>
+
+<div class="characters-grid">
+<!-- Character Card 1 -->
+<div class="character-card" onclick="showCharacter('hermia')">
+<div class="character-image">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/60/John_Simmons_-_Titania_sleeping_in_the_moonlight_protected_by_her_fairies.jpg" alt="Hermia" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+</div>
+<h3>Hermia</h3>
+<p>Young woman in love with Lysander</p>
+</div>
+
+<!-- Character Card 2 -->
+<div class="character-card" onclick="showCharacter('lysander')">
+<div class="character-image">
+<img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Simmons-Hermia_and_Lysander._A_Midsummer_Night%27s_Dream.jpg" alt="Lysander" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+</div>
+<h3>Lysander</h3>
+<p>Young man in love with Hermia</p>
+</div>
+
+<!-- Character Card 3 -->
+<div class="character-card" onclick="showCharacter('puck')">
+<div class="character-image">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Reynolds-Puck.JPG/250px-Reynolds-Puck.JPG" alt="Puck" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+</div>
+<h3>Puck (Robin Goodfellow)</h3>
+<p>Oberon's mischievous fairy servant</p>
+</div>
+
+<!-- Character Card 4 -->
+<div class="character-card" onclick="showCharacter('oberon')">
+<div class="character-image">
+<img src="https://images-cdn.bridgemanimages.com/api/1.0/image/600wm.XXX.5742790.7055475/969296.jpg" alt="Oberon" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+</div>
+<h3>Oberon</h3>
+<p>King of the Fairies</p>
+</div>
+
+<!-- Character Card 5 -->
+<div class="character-card" onclick="showCharacter('titania')">
+<div class="character-image">
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/25/Sir_Joseph_Noel_Paton_-_The_Quarrel_of_Oberon_and_Titania_-_Google_Art_Project_2.jpg" alt="Titania" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+</div>
+<h3>Titania</h3>
+<p>Queen of the Fairies</p>
+</div>
+
+<!-- Character Card 6 -->
+<div class="character-card" onclick="showCharacter('bottom')">
+<div class="character-image">
+<img src="https://upload.wikimedia.org/wikipedia/commons/d/d7/Edwin_Landseer_-_Scene_from_A_Midsummer_Night%27s_Dream._Titania_and_Bottom_-_Google_Art_Project.jpg" alt="Bottom" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+</div>
+<h3>Bottom</h3>
+<p>Weaver and amateur actor</p>
+</div>
+</div>
+</section>
+
+<!-- Plot Chronology Section -->
+<section id="chronology">
+<h2>Chronology of Events</h2>
+
+<div class="timeline">
+<div class="timeline-item">
+<h3>Act I: The Setup</h3>
+<p>Hermia is ordered by her father to marry Demetrius, but she loves Lysander. Helena loves Demetrius, who rejected her. The lovers flee into the forest.</p>
+</div>
+
+<div class="timeline-item">
+<h3>Act II: The Enchanted Forest</h3>
+<p>Oberon and Titania quarrel. Oberon orders Puck to use a love potion on Titania. Puck mistakenly enchants Lysander instead of Demetrius, causing chaos among the lovers.</p>
+</div>
+
+<div class="timeline-item">
+<h3>Act III: Confusion Multiplies</h3>
+<p>Bottom is transformed with a donkey's head. Titania falls in love with Bottom under the spell. Both Lysander and Demetrius now pursue Helena, while abandoning Hermia.</p>
+</div>
+
+<div class="timeline-item">
+<h3>Act IV: Resolution Begins</h3>
+<p>Oberon releases Titania from the spell and reconciles with her. The lovers are found sleeping in the forest. Demetrius remains enchanted to love Helena, restoring balance.</p>
+</div>
+
+<div class="timeline-item">
+<h3>Act V: Celebration</h3>
+<p>Three couples marry: Hermia and Lysander, Helena and Demetrius, Theseus and Hippolyta. The mechanicals perform "Pyramus and Thisbe." Puck delivers the epilogue.</p>
+</div>
+</div>
+
+<!-- Optional: Add image placeholder for plot diagram -->
+<div class="analysis-image">
+<img src="https://images.stockcake.com/public/c/2/7/c2763b7d-0962-4bc6-93fd-328e2848b98d_large/enchanted-forest-art-stockcake.jpg" alt="Enchanted Forest" style="width:100%; max-width:600px; border-radius:10px; display:block; margin:40px auto;">
+</div>
+</section>
+</div>
+
+<!-- ==================== CHARACTER DETAIL PAGES ==================== -->
+<!-- These sections are hidden by default and appear when characters are clicked -->
+
+<!-- Hermia Detail Page -->
+<div id="character-hermia" class="character-detail">
+<button class="back-button" onclick="showHomepage()">← Back to Characters</button>
+<section>
+<h2>Hermia</h2>
+<div class="analysis-image">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/60/John_Simmons_-_Titania_sleeping_in_the_moonlight_protected_by_her_fairies.jpg" alt="Hermia" style="width:100%; height:300px; object-fit:cover; border-radius:8px;">
+</div>
+<p><strong>Role:</strong> One of the four young lovers; daughter of Egeus</p>
+
+<h3>Character Description</h3>
+<p>Hermia is a young woman from the Athens, her father's wants her to marry Demetrius. She is in love with Lysander and willing to run away with him into the forrest.
+<h3>Key Characteristics</h3>
+<p>• <strong>Brave</strong><br>
+• <strong>Loyal</strong><br>
+• <strong>Passionate</strong></p>
+
+<h3>Significance to the Play</h3>
+<p>Hermia's dilemma sets the entire plot in motion. Her refusing to marry Demetrius leads to the escape into the forest, where all the plot unfolds.</p>
+</section>
+</div>
+
+<!-- Lysander Detail Page -->
+<div id="character-lysander" class="character-detail">
+<button class="back-button" onclick="showHomepage()">← Back to Characters</button>
+<section>
+<h2>Lysander</h2>
+<div class="analysis-image">
+<img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Simmons-Hermia_and_Lysander._A_Midsummer_Night%27s_Dream.jpg" alt="Lysander" style="width:100%; height:300px; object-fit:cover; border-radius:8px;">
+</div>
+<p><strong>Role:</strong> Young Athenian nobleman in love with Hermia</p>
+
+<h3>Character Description</h3>
+<p>Lysander is a young man who is deeply in love with Hermia. He is willing to defy Athenian law and elope with her. However, when he poisoned by a love potion he falls in love with Helena, showing how fragile and changeable love can be.</p>
+
+<h3>Key Characteristics</h3>
+<p>• <strong>Romantic</strong><br>
+• <strong>Clever</strong><br>
+• <strong>Eloquent:</strong><br>
+
+<h3>Significance to the Play</h3>
+<p>Lysander's demonstrates the play's central theme of the irrational nature of love. His quick switch In love shows how fast romantic feelings can change.</p>
+</section>
+</div>
+
+<!-- Puck Detail Page -->
+<div id="character-puck" class="character-detail">
+<button class="back-button" onclick="showHomepage()">← Back to Characters</button>
+<section>
+<h2>Puck (Robin Goodfellow)</h2>
+<div class="analysis-image">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Reynolds-Puck.JPG/250px-Reynolds-Puck.JPG" alt="Puck" style="width:100%; height:300px; object-fit:cover; border-radius:8px;">
+</div>
+<p><strong>Role:</strong> Oberon's mischievous servant and jester</p>
+
+<h3>Character Description</h3>
+<p>Puck is a playful and mischievous fairy who serves Oberon. He is responsible for most of the confusion in the play, both intentionally and accidentally. Known for his tricks and pranks.</p>
+
+<h3>Key Characteristics</h3>
+<p>• <strong>Mischievous</strong><br>
+• <strong>Magical</strong> <br>
+• <strong>Clever</strong> </p>
+
+<h3>Significance to the Play</h3>
+<p>Puck is the catalyst for the entire magical plot. His mistakes with the love potion create the central conflict, but his eventual correction restores order. He serves as the bridge between the fairy world and human world </p>
+</section>
+</div>
+
+<!-- Oberon Detail Page -->
+<div id="character-oberon" class="character-detail">
+<button class="back-button" onclick="showHomepage()">← Back to Characters</button>
+<section>
+<h2>Oberon</h2>
+<div class="analysis-image">
+<img src="https://images-cdn.bridgemanimages.com/api/1.0/image/600wm.XXX.5742790.7055475/969296.jpg" alt="Oberon" style="width:100%; height:300px; object-fit:cover; border-radius:8px;">
+</div>
+<p><strong>Role:</strong> King of the Fairies</p>
+
+<h3>Character Description</h3>
+<p>Oberon is the powerful king of the fairy realm who is in conflict with his queen, Titania, over a changeling boy. He is proud, jealous, and manipulative, using magic to control others and get his way. Despite his flaws, seeks harmony and helps resolve the lovers' conflicts.</p>
+
+<h3>Key Characteristics</h3>
+<p>• <strong>Powerful</strong><br>
+• <strong>Jealous</strong><br>
+• <strong>Manipulative</strong><br>
+
+
+<h3>Significance to the Play</h3>
+<p>Oberon represents authority and control in the magical realm. His fight with Titania disrupts the world, and his use of the love potion sets the entire plot in motion. He embodies the theme of jealousy in relationships.</p>
+</section>
+</div>
+
+<!-- Titania Detail Page -->
+<div id="character-titania" class="character-detail">
+<button class="back-button" onclick="showHomepage()">← Back to Characters</button>
+<section>
+<h2>Titania</h2>
+<div class="analysis-image">
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/25/Sir_Joseph_Noel_Paton_-_The_Quarrel_of_Oberon_and_Titania_-_Google_Art_Project_2.jpg" alt="Titania" style="width:100%; height:300px; object-fit:cover; border-radius:8px;">
+</div>
+<p><strong>Role:</strong> Queen of the Fairies</p>
+
+<h3>Character Description</h3>
+<p>Titania is the queen of the fairies who refuses to give up the changeling boy to Oberon. She is proud and independent, but falls victim to Oberon's love potion, which makes her fall in love with Bottom.</p>
+
+<h3>Key Characteristics</h3>
+<p>• <strong>Dignified</strong><br>
+• <strong>Loyal</strong><br>
+• <strong>Independent</strong><br>
+• <strong>Gracious</strong></p>
+
+<h3>Significance to the Play</h3>
+<p>Titania's enchantment with Bottom represents the theme of love's blindness. a fairy queen falling for a man with a donkey's head. Her storyline shows how love can make anyone foolish.</p>
+</section>
+</div>
+
+<!-- Bottom Detail Page -->
+<div id="character-bottom" class="character-detail">
+<button class="back-button" onclick="showHomepage()">← Back to Characters</button>
+<section>
+<h2>Bottom</h2>
+<div class="analysis-image">
+<img src="https://upload.wikimedia.org/wikipedia/commons/d/d7/Edwin_Landseer_-_Scene_from_A_Midsummer_Night%27s_Dream._Titania_and_Bottom_-_Google_Art_Project.jpg" alt="Bottom" style="width:100%; height:300px; object-fit:cover; border-radius:8px;">
+</div>
+<p><strong>Role:</strong> Weaver and leader of the "mechanicals" (amateur actors)</p>
+
+<h3>Character Description</h3>
+<p>Bottom is a comedic character who is confident, enthusiastic, and somewhat foolish. He is transformed by Puck into a creature with a donkey's head, yet remains blissfully unaware of how ridiculous he looks. Despite his transformation, he is loved by the enchanted Titania.</p>
+
+<h3>Key Characteristics</h3>
+<p>• <strong>Overconfident:</strong><br>
+• <strong>Oblivious:</strong><br>
+• <strong>Enthusiastic:</strong><br>
+• <strong>Good-natured:</strong></p>
+
+<h3>Significance to the Play</h3>
+<p>Bottom's transformation is an example of the play's themes of transformation and perception.</p>
+</section>
+</div>
+
+</div>
+
+<!-- ==================== JAVASCRIPT FOR INTERACTIVITY ==================== -->
+<script>
+// Function to show character detail page
+function showCharacter(characterId) {
+// Hide homepage
+document.getElementById('homepage').style.display = 'none';
+
+// Hide all character detail pages
+const allCharacters = document.querySelectorAll('.character-detail');
+allCharacters.forEach(char => {
+char.classList.remove('active');
+});
+
+// Show selected character detail page
+const selectedCharacter = document.getElementById('character-' + characterId);
+selectedCharacter.classList.add('active');
+
+// Scroll to top of page
+window.scrollTo(0, 0);
+}
+
+// Function to return to homepage
+function showHomepage() {
+// Show homepage
+document.getElementById('homepage').style.display = 'block';
+
+// Hide all character detail pages
+const allCharacters = document.querySelectorAll('.character-detail');
+allCharacters.forEach(char => {
+char.classList.remove('active');
+});
+
+// Scroll to top of page
+window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
